@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mqmqa_uq"
+version = "0.1.0"
+description = "MQMQA molten-salt thermodynamic database tools: liquid and solid fitting, uncertainty quantification and bath-window optimization"
+requires-python = ">=3.10"
+dependencies = [
+    "pycalphad @ git+https://github.com/derek-slack/pycalphad-normalization-fix.git@saltdb-1",
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "pyyaml",
+    "ruamel.yaml",
+    "symengine",
+]
+
+[project.optional-dependencies]
+espei = ["espei", "emcee"]           # ESPEI fits, MCMC and the examples/alcuy scripts
+bo = ["botorch", "torch"]            # Bayesian-optimization proposals
+app = ["streamlit"]                  # optimization/bath_app.py
+electrolysis = ["mselec @ git+https://github.com/derek-slack/molten-salt-electrolysis.git"]  # bo_pool dphi objective, story_figs mass balance
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["mqmqa_uq*"]

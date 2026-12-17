@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.idea/
+.venv/
+# results and inputs stay out of the repository
+logs/
+perturb_results/
+bo_runs/
+uq_runs/
+validation_results/
+validation_plots/
+figures/
+figs/
+*.npz
+*.npy
+*.dat
