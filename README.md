@@ -320,3 +320,10 @@ if __name__ == "__main__":
 - The pycalphad fork tag pinned in `pyproject.toml` (`saltdb-1`) is older than the one `jax_activity_table` records
   (`saltdb-3`). Push the newer tag to the fork and update the pin.
 - Some docstrings refer to literature as "Ref N"; the numbering follows the original project's reference list.
+
+## License
+
+Copyright (c) 2026 Derek Slack. All rights reserved.
+
+No license is granted at this time: the code may be read, but not used, copied, modified or distributed without
+written permission from the author.

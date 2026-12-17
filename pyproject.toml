@@ -7,6 +7,8 @@ name = "mqmqa_uq"
 version = "0.1.0"
 description = "MQMQA molten-salt thermodynamic database tools: liquid and solid fitting, uncertainty quantification and bath-window optimization"
 requires-python = ">=3.10"
+license = {text = "Proprietary: all rights reserved"}
+authors = [{name = "Derek Slack"}]
 dependencies = [
     "pycalphad @ git+https://github.com/derek-slack/pycalphad-normalization-fix.git@saltdb-1",
     "numpy",
