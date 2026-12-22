@@ -52,6 +52,8 @@ _API = {
     "volatility": ("mqmqa_uq.optimization.volatility_index", "run"),
     "named_windows": ("mqmqa_uq.plotting.named_windows", "run"),
     "compare_windows": ("mqmqa_uq.optimization.compare_windows", "run"),
+    "remelt": ("mqmqa_uq.optimization.remelt", "run"),
+    "remelt_vapor": ("mqmqa_uq.optimization.remelt_vapor", "run"),
     # checks
     "health_check": ("mqmqa_uq.validation.health_check", "run"),
     "scorecard": ("mqmqa_uq.validation.scorecard", "run"),

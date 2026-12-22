@@ -86,6 +86,8 @@ volatility. The database can also be typed or uploaded in the sidebar.
         bath choice:  core/bo_pool (ensemble of parameter draws → window W → proposals),
                       optimization/*, plotting/named_windows, isopleth_alf3, ternary_liquidus
                          │
+        salt reuse:   optimization/remelt (deposits → remelt bath) → optimization/remelt_vapor (vapor over it)
+                         │
         hand-off:     export/jax_activity_table → activity table .npz → mselec (electrolysis)
 ```
 
@@ -154,6 +156,7 @@ its docstring, so start there.
 | `solid_lp_scorer` | *library*: phase-boundary temperatures from a discrete Gibbs minimization |
 | `holm_driver` | Scores Na3AlF6-Li3AlF6 join data (Holm & Holm 1970) with `solid_lp_scorer` |
 | `yaml_paths` | *library*: where `.dat` files and backups of a YAML go |
+| `draw_dist` | *library*: distribution specs (`uniform:0,1`, `normal:640,3`, `beta:2,2`, ...) for uncertain inputs |
 
 ### `fitting/`: specialised fits
 
@@ -239,6 +242,8 @@ its docstring, so start there.
 | `volatility_index` | Relative volatility of baths from liquid activities; also JANAF table helpers |
 | `compare_windows` | Window of your current bath vs `bo_pool` proposals, same draws |
 | `explore_propose` | Exploration-heavier batch proposal from an ensemble |
+| `remelt` | Salt deposited on the electrodes (AlF3 line to a solid edge, nucleation, lever rule, trapped liquid) and remelted for reuse, one sample per draw; optionally that remelt bath at furnace temperatures |
+| `remelt_vapor` | Partial pressure of every gas species over a remelt, per sample and furnace T: from `remelt`'s furnace or sample files, reported compositions, or per-sample compositions; optional chart |
 
 ### `diagnostics/`: focused checks of the model
 
@@ -311,11 +316,12 @@ if __name__ == "__main__":
 - Importing a module must not do any work or read files.
 - Never commit data, databases or results; the `.gitignore` keeps the usual output folders out.
 - To expose a tool at the top level, add it to `_API` in `mqmqa_uq/__init__.py`.
-- To check everything still loads, import every module and run `python -m <module> --help` for each.
+- To check everything still loads, import every module and run `python -m <module> --help` for each, and run `pytest`.
 
 ## Known issues
 
-- There are no automated tests yet. Regression checks so far compared outputs against the original project code.
+- Automated tests (`pytest`) cover only the remelt helpers so far (`tests/test_remelt_helpers.py`, no database
+  needed). Other regression checks compared outputs against the original project code.
 - `jax_activity_table` needs an external `jax_liquidus.py` (`--jax-dir`), which is not part of this package.
 - The pycalphad fork tag pinned in `pyproject.toml` (`saltdb-1`) is older than the one `jax_activity_table` records
   (`saltdb-3`). Push the newer tag to the fork and update the pin.

@@ -29,3 +29,6 @@ test = ["pytest"]
 
 [tool.setuptools.packages.find]
 include = ["mqmqa_uq*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
